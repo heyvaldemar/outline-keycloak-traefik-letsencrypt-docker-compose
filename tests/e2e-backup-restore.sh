@@ -75,7 +75,7 @@ ol_sh() { docker exec "$OL_BK" sh -c "$1"; }
 wait_for_log() {   # container, pattern, seconds
   local c="$1" pat="$2" limit="$3" waited=0
   while [ "$waited" -lt "$limit" ]; do
-    if docker logs "$c" 2>&1 | grep -qE "$pat"; then return 0; fi
+    if docker logs "$c" 2>&1 | grep -E "$pat" >/dev/null; then return 0; fi
     sleep 5; waited=$((waited + 5))
   done
   return 1
@@ -85,7 +85,7 @@ newest_after_marker() {   # backups container, path, prefix, extension
   local c="$1" path="$2" prefix="$3" ext="$4" f elapsed=0
   while :; do
     f=$(docker exec "$c" sh -c "find $path -name '${prefix}-*${ext}' -newer $path/.e2e-stamp 2>/dev/null | sort | head -1")
-    if [ -n "$f" ] && docker logs "$c" 2>&1 | grep -qF "backup OK: $f"; then printf '%s' "$f"; return 0; fi
+    if [ -n "$f" ] && docker logs "$c" 2>&1 | grep -F "backup OK: $f" >/dev/null; then printf '%s' "$f"; return 0; fi
     [ "$elapsed" -lt "$CYCLE_WAIT" ] || return 1
     sleep 5; elapsed=$((elapsed + 5))
   done
