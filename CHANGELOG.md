@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+_(no unreleased changes yet)_
+
+## [2.2.41] - 2026-12-23
+
 ### Security
 
 - **`quay.io/keycloak/keycloak:26.8.4` was rebuilt upstream**; the pin moved from `sha256:2fb894a2f22d…` to `sha256:d6fa62cdbf02…`. Same version, same tag, a rebuilt base image — the usual shape of a security fix in a base layer.
@@ -715,7 +719,8 @@ v1.2.0.
 
 - Shellcheck findings in all three restore scripts.
 
-[Unreleased]: https://github.com/heyvaldemar/outline-keycloak-traefik-letsencrypt-docker-compose/compare/v2.2.40...HEAD
+[Unreleased]: https://github.com/heyvaldemar/outline-keycloak-traefik-letsencrypt-docker-compose/compare/v2.2.41...HEAD
+[2.2.41]: https://github.com/heyvaldemar/outline-keycloak-traefik-letsencrypt-docker-compose/compare/v2.2.40...v2.2.41
 [2.2.40]: https://github.com/heyvaldemar/outline-keycloak-traefik-letsencrypt-docker-compose/compare/v2.2.39...v2.2.40
 [2.2.39]: https://github.com/heyvaldemar/outline-keycloak-traefik-letsencrypt-docker-compose/compare/v2.2.38...v2.2.39
 [2.2.38]: https://github.com/heyvaldemar/outline-keycloak-traefik-letsencrypt-docker-compose/compare/v2.2.37...v2.2.38
